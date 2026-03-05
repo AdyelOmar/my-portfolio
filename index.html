@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adyel Omar | Creative Developer & Psychologist</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Portfolio of Adyel Omar - Creative Developer combining psychology with cutting-edge web technology">
+    <meta name="keywords" content="web developer, psychologist, 3D animation, portfolio, creative developer">
+    <meta name="author" content="Adyel Omar">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Adyel Omar | Creative Developer & Psychologist">
+    <meta property="og:description" content="Where psychology meets cutting-edge technology">
+    <meta property="og:image" content="logo.jpeg">
+    <meta property="og:url" content="https://adyelomar.com">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="logo.jpeg" alt="Adyel Omar" class="loader-img">
+                <div class="loader-logo-ring"></div>
+            </div>
+            <div class="loader-progress">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <div class="loader-text">Loading Experience...</div>
+            <div class="loader-percent" id="loaderPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-wrapper">
+                    <img src="logo.jpeg" alt="Adyel Omar" class="logo-img">
+                    <span class="logo-text">ADYEL<span class="accent">.</span></span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="https://wa.me/212620358477" class="nav-whatsapp" target="_blank" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <div class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down" data-aos-delay="200">
+                <span class="badge-icon">✦</span>
+                CREATIVE DEVELOPER & PSYCHOLOGIST
+                <span class="badge-icon">✦</span>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="400">
+                <span class="text-reveal">Adyel</span>
+                <span class="text-reveal accent">Omar</span>
+            </h1>
+            <div class="hero-subtitle-wrapper" data-aos="fade-up" data-aos-delay="600">
+                <span class="static-text">I'm a</span>
+                <div class="typed-container">
+                    <span id="typed-text"></span>
+                    <span class="typed-cursor">|</span>
+                </div>
+            </div>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="800">
+                Crafting digital experiences where psychology meets cutting-edge technology
+            </p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="1000">
+                <a href="#projects" class="btn btn-primary">
+                    <span>View My Work</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>Let's Connect</span>
+                    <i class="fas fa-comment"></i>
+                </a>
+                <a href="https://wa.me/212620358477" class="btn btn-whatsapp-circle" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <div class="social-links" data-aos="fade-up" data-aos-delay="1200">
+                <a href="https://github.com/AdyelOmar" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/adyel-omar-56a347294/" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                <a href="https://wa.me/212620358477" class="social-link whatsapp-social" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">✦ ABOUT ME ✦</span>
+                <h2 class="section-title">Where Psychology <span class="accent">Meets Code</span></h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image" data-aos="fade-right" data-aos-delay="200">
+                    <div class="image-wrapper">
+                        <img src="me.jpeg" alt="Adyel Omar" id="profileImage" loading="lazy">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-brain"></i>
+                                <span>Cognitive Psychology</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="experience-badge">
+                        <span class="years">5+</span>
+                        <span class="text">Years<br>Experience</span>
+                    </div>
+                    <div class="floating-badge badge-1">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="floating-badge badge-3">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </div>
+                
+                <div class="about-text" data-aos="fade-left" data-aos-delay="400">
+                    <h3>I'm a unique blend of <span class="accent">creative developer</span> and <span class="accent">psychologist</span></h3>
+                    <p>With a Master's degree in Cognitive Psychology and 5+ years of web development experience, I bring a scientific approach to user-centered design. I don't just build websites—I create experiences that resonate with human behavior.</p>
+                    <p>My approach combines technical expertise with psychological insights to create digital products that are not only functional but deeply engaging and intuitive.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="600">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="700">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Clients</span>
+                        </div>
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="800">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Countries</span>
+                        </div>
+                        <div class="stat" data-aos="zoom-in" data-aos-delay="900">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">WhatsApp</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-cta" data-aos="fade-up" data-aos-delay="1000">
+                        <a href="#" class="btn btn-primary" id="downloadCV">
+                            <span>Download Resume</span>
+                            <i class="fas fa-download"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <span>Hire Me</span>
+                            <i class="fas fa-briefcase"></i>
+                        </a>
+                        <a href="https://wa.me/212620358477" class="btn btn-whatsapp-outline" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">✦ MY EXPERTISE ✦</span>
+                <h2 class="section-title">Technical & <span class="accent">Psychological</span> Skills</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="skills-tabs" data-aos="fade-up" data-aos-delay="200">
+                <button class="tab-btn active" data-tab="technical">💻 Technical Skills</button>
+                <button class="tab-btn" data-tab="psychological">🧠 Psychological Skills</button>
+                <button class="tab-btn" data-tab="tools">🛠️ Tools & Technologies</button>
+            </div>
+            
+            <div class="skills-grid active" id="technical-skills">
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Frontend Development</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>HTML5/CSS3</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>JavaScript/ES6+</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>React/Vue.js</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>TypeScript</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h4>Backend Development</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Node.js</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Python/Django</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Databases</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skills-grid" id="psychological-skills">
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Cognitive Psychology</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>User Research</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Cognitive Load Theory</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Behavioral Analysis</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>UX Psychology</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Usability Testing</span>
+                                <span class="skill-percent">89%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 89%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Emotional Design</span>
+                                <span class="skill-percent">87%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Persuasive Design</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skills-grid" id="tools-skills">
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Development Tools</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Git/GitHub</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Docker</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>AWS</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h4>Design Tools</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Figma</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Adobe XD</span>
+                                <span class="skill-percent">82%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Photoshop</span>
+                                <span class="skill-percent">78%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">✦ MY WORK ✦</span>
+                <h2 class="section-title">Recent <span class="accent">Projects</span></h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <!-- Advanced Filter System -->
+            <div class="filter-system" data-aos="fade-up" data-aos-delay="200">
+                <div class="filter-header">
+                    <div class="filter-title">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Filter Projects</span>
+                    </div>
+                    <button class="filter-toggle" id="filterToggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                
+                <div class="filter-body" id="filterBody">
+                    <div class="filter-sections">
+                        <div class="filter-section">
+                            <div class="filter-section-title">
+                                <i class="fas fa-tag"></i>
+                                <span>Category</span>
+                            </div>
+                            <div class="filter-options">
+                                <button class="filter-option active" data-filter="all">All</button>
+                                <button class="filter-option" data-filter="frontend">Frontend</button>
+                                <button class="filter-option" data-filter="fullstack">Full Stack</button>
+                                <button class="filter-option" data-filter="psychology">Psychology</button>
+                                <button class="filter-option" data-filter="3d">3D</button>
+                                <button class="filter-option" data-filter="mobile">Mobile</button>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <div class="filter-section-title">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Timeline</span>
+                            </div>
+                            <div class="filter-options">
+                                <button class="filter-option date-option active" data-date="all">All Time</button>
+                                <button class="filter-option date-option" data-date="2026">2026</button>
+                                <button class="filter-option date-option" data-date="2025">2025</button>
+                                <button class="filter-option date-option" data-date="2024">2024</button>
+                                <button class="filter-option date-option" data-date="older">Older</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="projectSearch" placeholder="Search projects...">
+                            <button class="clear-search" id="clearSearch">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="sort-box">
+                            <select id="sortProjects">
+                                <option value="newest">📅 Newest First</option>
+                                <option value="oldest">📅 Oldest First</option>
+                                <option value="az">🔤 A-Z</option>
+                                <option value="za">🔤 Z-A</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-filter-reset" id="quickReset" aria-label="Reset filters">
+                            <i class="fas fa-redo-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="active-filters-bar" id="activeFiltersBar">
+                    <div class="active-filters-label">
+                        <i class="fas fa-filter"></i>
+                        <span>Active Filters:</span>
+                    </div>
+                    <div class="active-filters-tags" id="filterTags"></div>
+                    <button class="clear-all-filters" id="clearAllFilters">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="results-info" data-aos="fade-up" data-aos-delay="300">
+                <div class="results-count" id="resultsCount">Loading projects...</div>
+                <div class="results-view">
+                    <button class="view-btn active" data-view="grid" aria-label="Grid view">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list" aria-label="List view">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid"></div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-folder-open"></i>
+                <h3>No projects found</h3>
+                <p>Try adjusting your filters or search criteria</p>
+                <button class="btn btn-primary" id="resetFilters">
+                    <i class="fas fa-redo-alt"></i>
+                    <span>Reset All Filters</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">✦ CLIENT LOVE ✦</span>
+                <h2 class="section-title">What <span class="accent">Clients Say</span></h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="testimonials-slider" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper testimonialsSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="fas fa-quote-left"></i>
+                                </div>
+                                <p class="testimonial-text">"Adyel brought a unique perspective to our project, combining technical expertise with deep understanding of user behavior. The result was nothing short of amazing."</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1494790108777-466fd3c77ab8?w=100&h=100&fit=crop" alt="Sarah Johnson">
+                                    <div>
+                                        <h4>Sarah Johnson</h4>
+                                        <p>CEO, TechStart</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="fas fa-quote-left"></i>
+                                </div>
+                                <p class="testimonial-text">"Working with Adyel was a game-changer. His psychological approach to UX design helped us increase user engagement by 200%."</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Michael Chen">
+                                    <div>
+                                        <h4>Michael Chen</h4>
+                                        <p>Product Lead, InnovateLabs</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="fas fa-quote-left"></i>
+                                </div>
+                                <p class="testimonial-text">"The 3D interactive portfolio Adyel created for us exceeded all expectations. His attention to detail and psychological insights made it truly engaging."</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Emma Davis">
+                                    <div>
+                                        <h4>Emma Davis</h4>
+                                        <p>Creative Director, DesignHub</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section with Enhanced WhatsApp Integration -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">✦ GET IN TOUCH ✦</span>
+                <h2 class="section-title">Let's <span class="accent">Create</span> Together</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info" data-aos="fade-right" data-aos-delay="200">
+                    <h3>Have a project in mind?</h3>
+                    <p>I'm always excited to collaborate on projects that combine psychology and technology. Let's create something amazing together.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:omar.adyel@creative.dev">omar.adyel@creative.dev</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href="tel:+212620358477">+212 620-358477</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item whatsapp-item">
+                            <div class="contact-icon whatsapp-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp <span class="whatsapp-badge">Available 24/7</span></h4>
+                                <p>
+                                    <a href="https://wa.me/212620358477" target="_blank" class="whatsapp-link">
+                                        +212 620-358477 
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </p>
+                                <div class="whatsapp-status">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Online</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Casablanca, Morocco</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Action Buttons -->
+                    <div class="quick-actions">
+                        <a href="https://wa.me/212620358477?text=Hi%20Adyel%2C%20I'm%20interested%20in%20your%20services" target="_blank" class="quick-action-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <span class="quick-title">WhatsApp Me</span>
+                                <span class="quick-subtitle">Reply within 5 min</span>
+                            </div>
+                        </a>
+                        
+                        <a href="tel:+212620358477" class="quick-action-btn phone">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <span class="quick-title">Call Me</span>
+                                <span class="quick-subtitle">Direct conversation</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- WhatsApp Quick Templates -->
+                    <div class="whatsapp-templates">
+                        <h4>Quick Messages</h4>
+                        <div class="template-buttons">
+                            <button class="template-btn" data-message="Hi Adyel, I'd like to discuss a project idea">
+                                💡 Project Idea
+                            </button>
+                            <button class="template-btn" data-message="Hi Adyel, I'm interested in hiring you">
+                                🤝 Hiring
+                            </button>
+                            <button class="template-btn" data-message="Hi Adyel, I have a question about your services">
+                                ❓ Question
+                            </button>
+                            <button class="template-btn" data-message="Hi Adyel, Let's collaborate">
+                                🚀 Collaboration
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-social">
+                        <h4>Follow Me</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/212620358477" class="social-link whatsapp-social" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm" data-aos="fade-left" data-aos-delay="400">
+                    <h3 class="form-title">Send a Message</h3>
+                    
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="subject" placeholder="Subject" required>
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    
+                    <!-- WhatsApp Preference Toggle -->
+                    <div class="whatsapp-preference">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="whatsappContact">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="preference-text">
+                            <i class="fab fa-whatsapp"></i>
+                            I prefer WhatsApp contact
+                        </span>
+                    </div>
+                    
+                    <!-- Contact Method Badges -->
+                    <div class="contact-methods">
+                        <span class="method-badge email-badge">
+                            <i class="fas fa-envelope"></i> Email
+                        </span>
+                        <span class="method-badge whatsapp-badge">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    
+                    <!-- WhatsApp Alternative -->
+                    <div class="form-whatsapp-alternative">
+                        <span class="or-text">OR</span>
+                        <a href="https://wa.me/212620358477?text=Hi%20Adyel%2C%20I'm%20interested%20in%20your%20services" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Chat on WhatsApp</span>
+                            <span class="btn-badge">Fastest reply</span>
+                        </a>
+                    </div>
+                    
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo-wrapper">
+                        <img src="logo.jpeg" alt="Adyel Omar" class="footer-logo">
+                        <div class="footer-logo-ring"></div>
+                    </div>
+                    <h3>ADYEL<span class="accent">.</span></h3>
+                    <p>Creating meaningful digital experiences through the lens of human behavior.</p>
+                    
+                    <!-- Footer WhatsApp -->
+                    <div class="footer-whatsapp">
+                        <a href="https://wa.me/212620358477" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            +212 620-358477
+                        </a>
+                        <span class="available-badge">Available now</span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get insights on psychology and tech</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="newsletter-input-group">
+                            <input type="email" placeholder="Your email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                    
+                    <!-- Footer Social with WhatsApp -->
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/212620358477" class="footer-social-link whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Adyel Omar. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp" id="floatingWhatsapp">
+        <a href="https://wa.me/212620358477?text=Hi%20Adyel%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect" target="_blank" class="floating-whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            <div class="floating-tooltip">
+                <strong>Chat with me!</strong>
+                <span>Usually replies in 5min</span>
+            </div>
+        </a>
+        <div class="floating-pulse"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
